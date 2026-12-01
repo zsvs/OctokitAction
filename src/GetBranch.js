@@ -186,7 +186,7 @@ class CreateBranch{
         );
 
         this.info(`Total number of branches: ${ListBranches.length}, List of branches: ${ListBranches}`)
-        return branches;
+        return ListBranches;
     };
 
     async CreatePullRequest(Version){};
