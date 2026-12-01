@@ -181,13 +181,11 @@ class CreateBranch{
             owner: owner,
             repo: repo,
             per_page: 100,
-          });
+          },
+          (response) => response.data.map((branch) => branch.name)
+        );
 
-        let branches = [];
-        ListBranches.data.forEach(branch => {
-            branches.push(branch.name)
-        });
-        this.info(`Total number of branches: ${branches.length}, List of branches: ${branches}`)
+        this.info(`Total number of branches: ${ListBranches.length}, List of branches: ${ListBranches}`)
         return branches;
     };
 
