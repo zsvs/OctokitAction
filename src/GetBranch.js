@@ -177,15 +177,15 @@ class CreateBranch{
     async GetListBranches() {
         const owner = this.inputs.OWNER;
         const repo =  this.inputs.REPO;
-        let ListBranches = await this.octokit.request('GET /repos/{owner}/{repo}/branches', {
+        let ListBranches = await this.octokit.paginate('GET /repos/{owner}/{repo}/branches', {
             owner: owner,
             repo: repo,
             per_page: 100,
           });
 
         let branches = [];
-        ListBranches.data.forEach(element => {
-            branches.push(element.name)
+        ListBranches.data.forEach(branch => {
+            branches.push(branch.name)
         });
         this.info(`Total number of branches: ${branches.length}, List of branches: ${branches}`)
         return branches;
